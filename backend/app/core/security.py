@@ -1,6 +1,6 @@
 """Security primitives: password hashing, JWT issuance/verification, RBAC."""
 from datetime import UTC, datetime, timedelta
-from enum import Enum
+from enum import StrEnum
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, status
@@ -15,7 +15,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
 
 
-class Role(str, Enum):
+class Role(StrEnum):
     """Role hierarchy for role-based access control."""
 
     ADMIN = "admin"
