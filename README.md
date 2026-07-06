@@ -3,7 +3,7 @@
 **AI Operating System for FIFA World Cup 2026 Smart Stadium Operations**
 
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
-[![Backend tests](https://img.shields.io/badge/backend_tests-44_passing-success)](backend/tests)
+[![Backend tests](https://img.shields.io/badge/backend_tests-53_passing-success)](backend/tests)
 [![Coverage](https://img.shields.io/badge/coverage-79%25-brightgreen)](backend/pyproject.toml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-enabled-2088FF?logo=github)](.github/workflows/codeql.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -89,8 +89,8 @@ cd frontend && npm install && npm run dev
 ### Tests
 
 ```bash
-cd backend && ruff check app tests && mypy app && pytest   # 44 tests, mypy-clean
-cd frontend && npm run lint && npm run test:unit && npm run test:e2e
+cd backend && ruff check app tests && mypy app && pytest   # 53 tests, mypy-clean
+cd frontend && npm run lint && npm run test:unit && npm run test:e2e   # incl. axe-core WCAG AA scans
 ```
 
 ## Security

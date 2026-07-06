@@ -3,6 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import DbDep
 from app.core.exceptions import ConflictError, UnauthorizedError
@@ -51,7 +52,7 @@ def _issue_tokens(user: User) -> TokenResponse:
     )
 
 
-async def _authenticate(db, email: str, password: str) -> TokenResponse:
+async def _authenticate(db: AsyncSession, email: str, password: str) -> TokenResponse:
     """Shared credential check for both login flavours; audits successful logins."""
     user = await UserRepository(db).get_by_email(email)
     if not user or not user.is_active or not verify_password(password, user.hashed_password):
