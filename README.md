@@ -3,8 +3,9 @@
 **AI Operating System for FIFA World Cup 2026 Smart Stadium Operations**
 
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
-[![Backend tests](https://img.shields.io/badge/backend_tests-35_passing-success)](backend/tests)
-[![Coverage](https://img.shields.io/badge/coverage-78%25-brightgreen)](backend/pyproject.toml)
+[![Backend tests](https://img.shields.io/badge/backend_tests-44_passing-success)](backend/tests)
+[![Coverage](https://img.shields.io/badge/coverage-79%25-brightgreen)](backend/pyproject.toml)
+[![CodeQL](https://img.shields.io/badge/CodeQL-enabled-2088FF?logo=github)](.github/workflows/codeql.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 StadiumMind AI is a production-grade platform that fuses **live stadium telemetry** with
@@ -19,7 +20,7 @@ fan experience, and executive decision support — in eight languages, fully acc
 | Module | What it does | AI |
 |---|---|---|
 | **Crowd Intelligence** | Live density heatmap on a digital-twin floor plan, damped-flow congestion forecasting, queue-wait estimation | Gemini explains every forecast in plain language (explainable AI) |
-| **Smart Navigation** | Dijkstra routing over the venue graph with fastest / least-crowded / wheelchair / evacuation profiles | Gemini generates crowd advisories and calm evacuation guidance |
+| **Smart Navigation** | Dijkstra routing over the venue graph with fastest / least-crowded / wheelchair / evacuation profiles, plus city-to-stadium transit planning via **Google Maps Directions** | Gemini generates crowd advisories and calm evacuation guidance |
 | **Emergency Command Center** | Fire, medical, security, lost-child, crowd-surge and infrastructure incidents with full decision timelines | Gemini adapts response doctrine into per-incident checklists, dispatch and risk analysis |
 | **Volunteer AI Copilot** | Conversational guidance, action plans, instant translation | Gemini grounded in live telemetry + incident registry |
 | **Fan Assistant** | Schedules, food, parking, transport, tickets, accessibility — in 8 languages | Gemini grounded in live queues and occupancy |
@@ -88,8 +89,8 @@ cd frontend && npm install && npm run dev
 ### Tests
 
 ```bash
-cd backend && pytest                    # 35 tests, coverage report
-cd frontend && npm run typecheck && npm run test:e2e
+cd backend && ruff check app tests && mypy app && pytest   # 44 tests, mypy-clean
+cd frontend && npm run lint && npm run test:unit && npm run test:e2e
 ```
 
 ## Security

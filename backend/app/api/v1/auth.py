@@ -51,24 +51,23 @@ def _issue_tokens(user: User) -> TokenResponse:
     )
 
 
-@router.post("/login", response_model=TokenResponse)
-async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbDep) -> TokenResponse:
-    repo = UserRepository(db)
-    user = await repo.get_by_email(form.username)
-    if not user or not user.is_active or not verify_password(form.password, user.hashed_password):
+async def _authenticate(db, email: str, password: str) -> TokenResponse:
+    """Shared credential check for both login flavours; audits successful logins."""
+    user = await UserRepository(db).get_by_email(email)
+    if not user or not user.is_active or not verify_password(password, user.hashed_password):
         raise UnauthorizedError("Invalid email or password")
     await AuditRepository(db).record(user.email, "auth.login", f"user:{user.id}")
     return _issue_tokens(user)
+
+
+@router.post("/login", response_model=TokenResponse)
+async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbDep) -> TokenResponse:
+    return await _authenticate(db, form.username, form.password)
 
 
 @router.post("/login/json", response_model=TokenResponse)
 async def login_json(payload: LoginRequest, db: DbDep) -> TokenResponse:
-    repo = UserRepository(db)
-    user = await repo.get_by_email(payload.email)
-    if not user or not user.is_active or not verify_password(payload.password, user.hashed_password):
-        raise UnauthorizedError("Invalid email or password")
-    await AuditRepository(db).record(user.email, "auth.login", f"user:{user.id}")
-    return _issue_tokens(user)
+    return await _authenticate(db, payload.email, payload.password)
 
 
 @router.post("/refresh", response_model=TokenResponse)

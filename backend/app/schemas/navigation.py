@@ -30,6 +30,24 @@ class RouteResponse(BaseModel):
     advisory: str | None = None
 
 
+class TransitRequest(BaseModel):
+    origin: str = Field(min_length=3, max_length=255, description="Fan's starting address or landmark")
+
+
+class TransitStep(BaseModel):
+    mode: str = Field(description="walk | transit | driving")
+    instruction: str
+    duration_min: int
+
+
+class TransitResponse(BaseModel):
+    origin: str
+    destination: str
+    total_duration_min: int
+    steps: list[TransitStep]
+    source: str = Field(description="google_maps | offline_guide")
+
+
 class EvacuationRequest(BaseModel):
     zone_code: str = Field(min_length=1, max_length=16)
 

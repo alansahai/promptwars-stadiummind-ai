@@ -2,19 +2,19 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Accessibility, Footprints, Route as RouteIcon, Siren, Users } from "lucide-react";
+import { Accessibility, Bus, Footprints, Route as RouteIcon, Siren, Users } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { StadiumMap } from "@/components/stadium-map";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Label, Select } from "@/components/ui/input";
+import { Input, Label, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePolling } from "@/hooks/usePolling";
 import { useAuth } from "@/hooks/useAuth";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import type { Evacuation, Route, RouteProfile } from "@/lib/types";
+import type { Evacuation, Route, RouteProfile, Transit } from "@/lib/types";
 
 const PROFILES: { value: RouteProfile; label: string; icon: typeof RouteIcon }[] = [
   { value: "fastest", label: "Fastest", icon: RouteIcon },
@@ -32,6 +32,9 @@ export default function NavigationPage() {
   const [evacuation, setEvacuation] = useState<Evacuation | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [transitOrigin, setTransitOrigin] = useState("");
+  const [transit, setTransit] = useState<Transit | null>(null);
+  const [transitBusy, setTransitBusy] = useState(false);
 
   const zones = heatmap?.zones ?? [];
   const canEvacuate = user && user.role !== "fan";
@@ -48,6 +51,18 @@ export default function NavigationPage() {
       setRoute(null);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function planTransit(event: FormEvent) {
+    event.preventDefault();
+    setTransitBusy(true);
+    try {
+      setTransit(await api.transit(transitOrigin));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Transit planning failed");
+    } finally {
+      setTransitBusy(false);
     }
   }
 
@@ -148,6 +163,58 @@ export default function NavigationPage() {
                   </p>
                 )}
               </form>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                <span className="flex items-center gap-2">
+                  <Bus className="h-4 w-4" aria-hidden="true" /> Getting to the Stadium
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={planTransit} className="flex gap-2">
+                <div className="flex-1">
+                  <Label htmlFor="transit-origin">Your starting point</Label>
+                  <Input
+                    id="transit-origin"
+                    required
+                    minLength={3}
+                    maxLength={255}
+                    value={transitOrigin}
+                    onChange={(e) => setTransitOrigin(e.target.value)}
+                    placeholder="e.g. Zócalo, Mexico City"
+                  />
+                </div>
+                <Button type="submit" className="self-end" disabled={transitBusy || transitOrigin.length < 3}>
+                  {transitBusy ? "Planning…" : "Plan"}
+                </Button>
+              </form>
+              {transit && (
+                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
+                  <div className="mb-2 flex items-center justify-between">
+                    <Badge className="bg-pitch/15 text-pitch">~{transit.total_duration_min} min journey</Badge>
+                    <span className="text-[10px] uppercase tracking-wide text-slate-500">
+                      {transit.source === "google_maps" ? "Google Maps live" : "Matchday transit guide"}
+                    </span>
+                  </div>
+                  <ol className="space-y-2">
+                    {transit.steps.map((step, index) => (
+                      <li key={index} className="flex gap-3 text-sm">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft font-mono text-[10px] text-brand">
+                          {index + 1}
+                        </span>
+                        <span className="text-slate-300">
+                          {step.instruction}
+                          <span className="ml-1 text-xs text-slate-500">({step.duration_min} min)</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </motion.div>
+              )}
             </CardContent>
           </Card>
 

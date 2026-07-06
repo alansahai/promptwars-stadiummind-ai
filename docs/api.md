@@ -36,6 +36,7 @@ role or higher.
 | Method | Path | Min role | Description |
 |---|---|---|---|
 | POST | `/navigation/route` | fan | `{origin, destination, profile}` → steps, distance, ETA, crowd exposure |
+| POST | `/navigation/transit` | fan | City-to-stadium public-transport plan via Google Maps Directions (offline guide fallback, 5 min cache) |
 | POST | `/navigation/evacuation` | volunteer | Top-3 evacuation routes to gates + calm guidance |
 
 Profiles: `fastest`, `least_crowded`, `wheelchair`, `evacuation`.

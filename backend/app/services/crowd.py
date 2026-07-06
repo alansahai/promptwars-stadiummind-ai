@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.cache import cache_get, cache_set
 from app.core.config import get_settings
-from app.core.constants import CONGESTION_THRESHOLDS, CongestionLevel
+from app.core.constants import CONGESTION_THRESHOLDS, CongestionLevel, ZoneType
 from app.core.exceptions import NotFoundError
 from app.repositories.telemetry import TelemetryRepository, ZoneRepository
 from app.schemas.crowd import (
@@ -56,7 +56,7 @@ class CrowdService:
             trend = "rising" if occupancy > previous * 1.03 else "falling" if occupancy < previous * 0.97 else "stable"
             densities.append(
                 ZoneDensity(
-                    code=zone.code, name=zone.name, zone_type=zone.zone_type,
+                    code=zone.code, name=zone.name, zone_type=ZoneType(zone.zone_type),
                     x=zone.x, y=zone.y, occupancy=occupancy, capacity=zone.capacity,
                     density=round(density, 3), congestion=classify_congestion(density), trend=trend,
                 )

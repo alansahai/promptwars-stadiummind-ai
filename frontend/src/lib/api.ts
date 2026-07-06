@@ -12,6 +12,7 @@ import type {
   Route,
   RouteProfile,
   TokenResponse,
+  Transit,
   User,
   ZoneForecast,
 } from "./types";
@@ -88,6 +89,11 @@ export const api = {
     request<Route>("/api/v1/navigation/route", {
       method: "POST",
       body: JSON.stringify({ origin, destination, profile }),
+    }),
+  transit: (origin: string) =>
+    request<Transit>("/api/v1/navigation/transit", {
+      method: "POST",
+      body: JSON.stringify({ origin }),
     }),
   evacuation: (zone_code: string) =>
     request<Evacuation>("/api/v1/navigation/evacuation", {

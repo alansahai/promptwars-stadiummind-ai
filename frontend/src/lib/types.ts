@@ -84,6 +84,20 @@ export interface Route {
   advisory: string | null;
 }
 
+export interface TransitStep {
+  mode: string;
+  instruction: string;
+  duration_min: number;
+}
+
+export interface Transit {
+  origin: string;
+  destination: string;
+  total_duration_min: number;
+  steps: TransitStep[];
+  source: "google_maps" | "offline_guide";
+}
+
 export interface Evacuation {
   from_zone: string;
   routes: Route[];

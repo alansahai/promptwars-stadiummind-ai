@@ -33,10 +33,11 @@ class NavigationService:
         """Return zones keyed by code plus current density per code."""
         zones = {z.code: z for z in await self.zones.list_all()}
         readings = await self.telemetry.latest_readings(per_zone=1)
-        density = {
-            z.code: min((readings.get(z.id, [None])[0].occupancy if readings.get(z.id) else 0) / max(z.capacity, 1), 1.0)
-            for z in zones.values()
-        }
+        density: dict[str, float] = {}
+        for zone in zones.values():
+            zone_readings = readings.get(zone.id) or []
+            occupancy = zone_readings[0].occupancy if zone_readings else 0
+            density[zone.code] = min(occupancy / max(zone.capacity, 1), 1.0)
         return zones, density
 
     @staticmethod
