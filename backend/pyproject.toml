@@ -1,0 +1,29 @@
+[project]
+name = "stadiummind-backend"
+version = "1.0.0"
+description = "StadiumMind AI backend — FIFA World Cup 2026 smart stadium operations"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing --cov-report=xml"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Modules dominated by long human-readable strings (doctrine, knowledge base,
+# prompts, seed data): exempt from the line-length rule only.
+"app/seed.py" = ["E501"]
+"app/main.py" = ["E501"]
+"app/services/*" = ["E501"]
+"tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

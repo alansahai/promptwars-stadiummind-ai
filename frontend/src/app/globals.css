@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-surface text-slate-100 antialiased;
+}
+
+/* Accessible focus outline everywhere keyboard focus lands */
+:focus-visible {
+  outline: 2px solid hsl(217 91% 60%);
+  outline-offset: 2px;
+}
+
+/* Skip-navigation link: visually hidden until focused */
+.skip-link {
+  @apply absolute left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-transform;
+}
+.skip-link:focus {
+  @apply translate-y-0;
+}
+
+/* High-contrast mode toggle (html.high-contrast) */
+.high-contrast body {
+  @apply bg-black text-white;
+}
+.high-contrast .bg-surface-raised {
+  background-color: #000;
+  border-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-surface-border;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

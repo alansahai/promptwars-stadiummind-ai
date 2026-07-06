@@ -1,0 +1,17 @@
+{
+  "name": "StadiumMind AI",
+  "short_name": "StadiumMind",
+  "description": "AI Operating System for FIFA World Cup 2026 smart stadium operations",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0a0f1c",
+  "theme_color": "#0a0f1c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
